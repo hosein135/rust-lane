@@ -1,0 +1,70 @@
+[package]
+name = "librelane"
+version = "3.1.0"
+edition = "2021"
+description = "An infrastructure for implementing chip design flows"
+license = "Apache-2.0"
+repository = "https://github.com/librelane/librelane"
+homepage = "https://librelane.org/"
+documentation = "https://librelane.readthedocs.io"
+default-run = "librelane"
+
+[dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+rust_decimal = { version = "1", features = ["serde-with-str"] }
+regex = "1"
+globset = "0.4"
+walkdir = "2"
+indexmap = { version = "2", features = ["serde"] }
+semver = "1"
+flate2 = "1"
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+console = "0.16"
+indicatif = "0.18"
+include_dir = "0.7"
+crossbeam-channel = "0.5"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+sysinfo = "0.33"
+quick-xml = "0.37"
+clap = { version = "4", features = ["derive", "cargo", "wrap_help"] }
+libc = "0.2"
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.29", features = ["signal", "process"] }
+
+[lib]
+name = "librelane"
+path = "src/lib.rs"
+
+[[bin]]
+name = "librelane"
+path = "src/bin/librelane.rs"
+
+[[bin]]
+name = "librelane-steps"
+path = "src/bin/librelane_steps.rs"
+
+[[bin]]
+name = "librelane-config"
+path = "src/bin/librelane_config.rs"
+
+[[bin]]
+name = "librelane-state"
+path = "src/bin/librelane_state.rs"
+
+[[bin]]
+name = "librelane-help"
+path = "src/bin/librelane_help.rs"
+
+[[bin]]
+name = "librelane-env-info"
+path = "src/bin/librelane_env_info.rs"
+
+[profile.release]
+lto = "thin"
